@@ -26,7 +26,7 @@ const idOf = (value: unknown) =>
 
 async function run() {
   const payload = await getPayload({ config })
-  const log = (message: string) => payload.logger.info(`[reels] ${message}`)
+  const log = (message: string) => console.log(`[reels] ${message}`)
 
   const byFilename = async (filename: string) =>
     (await payload.find({ collection: 'videos', where: { filename: { equals: filename } }, limit: 1, depth: 0 }))
@@ -120,7 +120,10 @@ async function run() {
   process.exit(0)
 }
 
-run().catch((error) => {
+// Awaited at the top level, like the other scripts: `payload run` exits once the module has loaded
+try {
+  await run()
+} catch (error) {
   console.error(error)
   process.exit(1)
-})
+}
