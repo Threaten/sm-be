@@ -2,6 +2,7 @@ import type { CollectionConfig } from 'payload'
 
 import { collectionAccess } from '@/access'
 import { auditCollection } from '@/hooks/audit'
+import { missingFileNotFound } from '@/utilities/missingFile'
 
 export const Media: CollectionConfig = {
   slug: 'media',
@@ -10,6 +11,8 @@ export const Media: CollectionConfig = {
   hooks: auditCollection('media', 'alt'),
   upload: {
     staticDir: 'media',
+    // A missing file answers 404, not Payload's 500.
+    handlers: [missingFileNotFound('media')],
     // Browsers (and the website's image optimiser) may reuse a file for a week instead of
     // downloading it again; replacing a file in the CMS gives it a new URL.
     modifyResponseHeaders: ({ headers }) => {
