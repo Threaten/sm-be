@@ -4,6 +4,8 @@ import { canUseAdmin, isSuperAdmin, superAdminField, userCan } from '@/access'
 import { allResources, OPERATION_LABELS, OPERATIONS, type ResourceSlug } from '@/access/permissions'
 import { auditCollection, auditLogin } from '@/hooks/audit'
 
+import { SESSION_SECONDS } from './session'
+
 const notSuperAdmin = { isSuperAdmin: { not_equals: true } }
 
 /**
@@ -44,6 +46,8 @@ export const Users: CollectionConfig = {
   auth: {
     // depth 1 loads the role's permissions onto the signed-in user for every access check.
     depth: 1,
+    // A sign-in lasts 7 days; the admin renews it on every visit (SlidingSession), so regular users stay signed in.
+    tokenExpiration: SESSION_SECONDS,
     // Lets an account (e.g. "Website" or a partner app) call the API with a key instead of a password.
     // Requests with the key get exactly that account's role and exceptions.
     useAPIKey: true,

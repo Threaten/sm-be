@@ -38,6 +38,8 @@ const frontendURL = process.env.FRONTEND_URL || 'http://localhost:3003'
 export default buildConfig({
   admin: {
     components: {
+      // Keeps a CMS sign-in alive for 7 days from the last visit.
+      providers: ['@/components/admin/SlidingSession#SlidingSession'],
       // SEO group in the sidebar (every logged-in admin user): the nightly SEO agent's to-dos and competitor research.
       afterNavLinks: ['@/components/admin/seo/SeoNav#SeoNav'],
       views: {
