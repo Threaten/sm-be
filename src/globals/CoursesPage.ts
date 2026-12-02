@@ -99,6 +99,10 @@ export const CoursesPage = pageGlobal('courses-page', 'Courses page', [
               textarea('syllabusCopy'),
               text('intakeLabel'),
               {
+                type: 'row',
+                fields: [optionalText('scheduleLabel'), optionalText('locationLabel')],
+              },
+              {
                 type: 'collapsible',
                 label: 'Promotion',
                 admin: {

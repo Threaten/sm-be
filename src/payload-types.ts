@@ -1664,6 +1664,8 @@ export interface CoursesPage {
     syllabusTitle: string;
     syllabusCopy: string;
     intakeLabel: string;
+    scheduleLabel?: string | null;
+    locationLabel?: string | null;
     promotionLabel?: string | null;
     savingLabel?: string | null;
     promotionEndsLabel?: string | null;
@@ -2343,6 +2345,8 @@ export interface CoursesPageSelect<T extends boolean = true> {
         syllabusTitle?: T;
         syllabusCopy?: T;
         intakeLabel?: T;
+        scheduleLabel?: T;
+        locationLabel?: T;
         promotionLabel?: T;
         savingLabel?: T;
         promotionEndsLabel?: T;
