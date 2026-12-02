@@ -34,7 +34,12 @@ export type Course = {
   description?: string | null;
   /** What students walk away with. Optional; the section is hidden when empty. */
   outcomes?: { title: string; description?: string | null }[];
-  syllabus: { title: string; description?: string | null }[];
+  /** Stages ("Giai đoạn 1") of lessons ("Buổi 1"). One unlabelled stage when the course has none. */
+  syllabus: {
+    label?: string | null
+    title?: string | null
+    lessons: { label?: string | null; title: string; description?: string | null }[]
+  }[];
 };
 
 export type StaffMember = {

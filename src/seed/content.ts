@@ -369,7 +369,7 @@ export const courses: Course[] = [
       "url": "https://images.unsplash.com/photo-1436076863939-06870fe779c2?auto=format&fit=crop&w=1400&q=88",
       "alt": "Học viên thực hành pha chế tại quầy với shaker và dụng cụ bartender"
     },
-    "syllabus": [
+    "syllabus": [{ "lessons": [
       {
         "title": "Kiến thức nền tảng về rượu và cocktail"
       },
@@ -388,7 +388,7 @@ export const courses: Course[] = [
       {
         "title": "Thực hành trong môi trường mô phỏng thực tế"
       }
-    ]
+    ] }]
   },
   {
     "slug": "bartender-nang-cao",
@@ -407,7 +407,7 @@ export const courses: Course[] = [
       "url": "https://images.unsplash.com/photo-1556855810-ac404aa91e85?auto=format&fit=crop&w=1400&q=88",
       "alt": "Bartender thực hành kỹ thuật nâng cao tại quầy bar"
     },
-    "syllabus": [
+    "syllabus": [{ "lessons": [
       {
         "title": "Kỹ thuật nâng cao: layering, infusion, smoke"
       },
@@ -426,7 +426,7 @@ export const courses: Course[] = [
       {
         "title": "Thực hành tại bar thực tế (đối tác Skill & Mix)"
       }
-    ]
+    ] }]
   },
   {
     "slug": "flair-bartending",
@@ -445,7 +445,7 @@ export const courses: Course[] = [
       "url": "https://images.unsplash.com/photo-1566417713940-fe7c737a9ef2?auto=format&fit=crop&w=1400&q=88",
       "alt": "Flair bartender biểu diễn và kiểm soát dụng cụ"
     },
-    "syllabus": [
+    "syllabus": [{ "lessons": [
       {
         "title": "Các kỹ thuật Flair cơ bản và cách kiểm soát dụng cụ"
       },
@@ -458,7 +458,7 @@ export const courses: Course[] = [
       {
         "title": "Hoàn thiện kỹ năng thông qua thực hành liên tục"
       }
-    ]
+    ] }]
   },
   {
     "slug": "bar-skill",
@@ -477,7 +477,7 @@ export const courses: Course[] = [
       "url": "https://images.unsplash.com/photo-1536935338788-846bb9981813?auto=format&fit=crop&w=1400&q=88",
       "alt": "Học viên luyện tập kỹ năng Bar Skill với dụng cụ bartender"
     },
-    "syllabus": [
+    "syllabus": [{ "lessons": [
       {
         "title": "Kỹ thuật sử dụng và kiểm soát các dụng cụ bartender"
       },
@@ -496,7 +496,7 @@ export const courses: Course[] = [
       {
         "title": "Ứng dụng kỹ năng vào quy trình làm việc tại quầy bar"
       }
-    ]
+    ] }]
   },
   {
     "slug": "mot-kem-mot",
@@ -515,7 +515,7 @@ export const courses: Course[] = [
       "url": "https://images.unsplash.com/photo-1470337458703-46ad1756a187?auto=format&fit=crop&w=1400&q=88",
       "alt": "Học viên học và thực hành trực tiếp một kèm một cùng giảng viên"
     },
-    "syllabus": [
+    "syllabus": [{ "lessons": [
       {
         "title": "Nội dung được xây dựng dựa trên nền tảng và mục tiêu của từng học viên"
       },
@@ -534,7 +534,7 @@ export const courses: Course[] = [
       {
         "title": "Xây dựng lộ trình học phù hợp với định hướng cá nhân"
       }
-    ]
+    ] }]
   }
 ];
 

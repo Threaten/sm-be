@@ -177,36 +177,58 @@ export const Courses: CollectionConfig = {
           fields: [
             {
               name: 'syllabus',
+              label: 'Stages',
               type: 'array',
               minRows: 1,
+              labels: { singular: 'Stage', plural: 'Stages' },
               admin: {
                 initCollapsed: true,
                 description:
-                  'To split lessons into sections (e.g. "Phần 1: Basic" for Day 1 to Day 4, "Phần 2" from Day 5), fill "Starts section" on the first lesson of each section.',
+                  'Each stage is a block of lessons, e.g. "Giai đoạn 1 – Khám phá nghề & Xây dựng nền tảng" with "Buổi 1" to "Buổi 5" under it. A course without stages uses one stage and leaves its label and title empty.',
               },
               fields: [
                 {
-                  name: 'section',
-                  label: 'Starts section',
-                  type: 'text',
-                  admin: {
-                    description:
-                      'Optional. A section title, e.g. "Phần 1: Basic". This lesson and the ones after it belong to that section until the next lesson with a section title.',
-                  },
+                  type: 'row',
+                  fields: [
+                    {
+                      name: 'label',
+                      type: 'text',
+                      admin: { width: '35%', description: 'Optional. Small tag above the title, e.g. "Giai đoạn 1".' },
+                    },
+                    {
+                      name: 'title',
+                      type: 'text',
+                      admin: { width: '65%', description: 'Optional. e.g. "Khám phá nghề & Xây dựng nền tảng".' },
+                    },
+                  ],
                 },
                 {
-                  name: 'label',
-                  type: 'text',
-                  admin: {
-                    description:
-                      'Optional. Shown above the title instead of the number, e.g. "Buổi 1", "Buổi 2–3" or "Day 1". Empty shows 01, 02, 03…',
-                  },
-                },
-                { name: 'title', type: 'text', required: true },
-                {
-                  name: 'description',
-                  type: 'textarea',
-                  admin: { description: 'Optional. When set, the lesson opens to show it.' },
+                  name: 'lessons',
+                  type: 'array',
+                  minRows: 1,
+                  required: true,
+                  labels: { singular: 'Lesson', plural: 'Lessons' },
+                  fields: [
+                    {
+                      type: 'row',
+                      fields: [
+                        {
+                          name: 'label',
+                          type: 'text',
+                          admin: {
+                            width: '35%',
+                            description: 'Optional, e.g. "Buổi 1". Empty shows the number 01, 02, 03…',
+                          },
+                        },
+                        { name: 'title', type: 'text', required: true, admin: { width: '65%' } },
+                      ],
+                    },
+                    {
+                      name: 'description',
+                      type: 'textarea',
+                      admin: { description: 'Optional. When set, the lesson opens to show it.' },
+                    },
+                  ],
                 },
               ],
             },
