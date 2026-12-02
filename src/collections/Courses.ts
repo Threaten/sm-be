@@ -93,6 +93,17 @@ export const Courses: CollectionConfig = {
                 },
               ],
             },
+            {
+              name: 'promotionEndsAt',
+              label: 'Promotion ends at',
+              type: 'date',
+              admin: {
+                description:
+                  'Optional, with a promotion price. The course page counts down to this moment; afterwards the website shows the regular price again. Leave empty for a promotion with no end date.',
+                date: { pickerAppearance: 'dayAndTime', displayFormat: 'dd/MM/yyyy HH:mm', timeIntervals: 30 },
+                condition: (_, siblingData) => Boolean(siblingData?.promotionPrice),
+              },
+            },
           ],
         },
         {

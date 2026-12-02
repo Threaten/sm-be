@@ -1,3 +1,5 @@
+import type { Field } from 'payload'
+
 import { pageGlobal, pageIntroField, text } from './shared'
 
 export const NewsPage = pageGlobal('news-page', 'News page', [
@@ -10,6 +12,10 @@ export const NewsPage = pageGlobal('news-page', 'News page', [
           pageIntroField,
           text('readMoreLabel', 'Button on each post in the list.'),
           text('emptyLabel', 'Shown while there are no published posts.'),
+          {
+            ...text('featuredLabel', 'Tag on the featured post (News → Featured post). Leave empty for the default.'),
+            required: false,
+          } as Field,
         ],
       },
       {

@@ -98,6 +98,29 @@ export const CoursesPage = pageGlobal('courses-page', 'Courses page', [
               text('syllabusTitle'),
               textarea('syllabusCopy'),
               text('intakeLabel'),
+              {
+                type: 'collapsible',
+                label: 'Promotion',
+                admin: {
+                  description:
+                    'Shown on a course with a promotion price; the countdown appears when the course has an end time. Leave empty to use the default.',
+                },
+                fields: [
+                  {
+                    type: 'row',
+                    fields: [optionalText('promotionLabel'), optionalText('savingLabel'), optionalText('promotionEndsLabel')],
+                  },
+                  {
+                    type: 'row',
+                    fields: [
+                      optionalText('countdownDays'),
+                      optionalText('countdownHours'),
+                      optionalText('countdownMinutes'),
+                      optionalText('countdownSeconds'),
+                    ],
+                  },
+                ],
+              },
             ],
           },
         ],

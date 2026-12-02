@@ -1,5 +1,5 @@
 import { FixedToolbarFeature, lexicalEditor, UploadFeature } from '@payloadcms/richtext-lexical'
-import type { CollectionConfig } from 'payload'
+import type { CollectionAfterChangeHook, CollectionConfig } from 'payload'
 
 import { can, collectionAccess } from '@/access'
 import { EmojiPasteFeature } from '@/components/admin/richText/EmojiPaste'
@@ -20,6 +20,21 @@ const UNSUPPORTED_FEATURES = new Set([
 ])
 
 const access = collectionAccess('news')
+const audit = auditCollection('news', 'title')
+
+/** Only one featured post: publishing a post marked featured unmarks every other post. */
+const keepOneFeatured: CollectionAfterChangeHook = async ({ doc, req }) => {
+  if (!doc.featured || doc._status !== 'published' || req.context?.unfeaturing) return doc
+  await req.payload.update({
+    collection: 'news',
+    where: { and: [{ featured: { equals: true } }, { id: { not_equals: doc.id } }] },
+    data: { featured: false },
+    draft: false,
+    req,
+    context: { unfeaturing: true },
+  })
+  return doc
+}
 
 export const News: CollectionConfig = {
   slug: 'news',
@@ -33,13 +48,13 @@ export const News: CollectionConfig = {
     },
   },
   admin: {
-    defaultColumns: ['title', 'publishedAt', '_status'],
+    defaultColumns: ['title', 'publishedAt', 'featured', '_status'],
     description: 'Articles on the News page, newest first. Save as draft until a post is ready.',
     group: 'Academy',
     useAsTitle: 'title',
   },
   defaultSort: '-publishedAt',
-  hooks: auditCollection('news', 'title'),
+  hooks: { ...audit, afterChange: [...audit.afterChange, keepOneFeatured] },
   versions: { drafts: true, maxPerDoc: 20 },
   fields: [
     { name: 'title', type: 'text', required: true },
@@ -58,6 +73,18 @@ export const News: CollectionConfig = {
       },
     },
     { ...accentField(), admin: { position: 'sidebar', description: 'Block colour for this post.' } },
+    {
+      name: 'featured',
+      label: 'Featured post',
+      type: 'checkbox',
+      defaultValue: false,
+      index: true,
+      admin: {
+        position: 'sidebar',
+        description:
+          'Shown first and large on the News page, above newer posts. Only one post can be featured: publishing this one unmarks the others.',
+      },
+    },
     {
       type: 'tabs',
       tabs: [

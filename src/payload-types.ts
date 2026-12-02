@@ -207,6 +207,10 @@ export interface Course {
    * Optional. When set, the regular price is crossed out.
    */
   promotionPrice?: string | null;
+  /**
+   * Optional, with a promotion price. The course page counts down to this moment; afterwards the website shows the regular price again. Leave empty for a promotion with no end date.
+   */
+  promotionEndsAt?: string | null;
   details?:
     | {
         /**
@@ -461,6 +465,10 @@ export interface News {
    * Block colour for this post.
    */
   accent: 'red' | 'black';
+  /**
+   * Shown first and large on the News page, above newer posts. Only one post can be featured: publishing this one unmarks the others.
+   */
+  featured?: boolean | null;
   /**
    * One or two sentences for the news list and link previews.
    */
@@ -919,6 +927,7 @@ export interface CoursesSelect<T extends boolean = true> {
   schedule?: T;
   price?: T;
   promotionPrice?: T;
+  promotionEndsAt?: T;
   details?:
     | T
     | {
@@ -1026,6 +1035,7 @@ export interface NewsSelect<T extends boolean = true> {
   slug?: T;
   publishedAt?: T;
   accent?: T;
+  featured?: T;
   excerpt?: T;
   image?: T;
   imageCaption?: T;
@@ -1654,6 +1664,13 @@ export interface CoursesPage {
     syllabusTitle: string;
     syllabusCopy: string;
     intakeLabel: string;
+    promotionLabel?: string | null;
+    savingLabel?: string | null;
+    promotionEndsLabel?: string | null;
+    countdownDays?: string | null;
+    countdownHours?: string | null;
+    countdownMinutes?: string | null;
+    countdownSeconds?: string | null;
   };
   /**
    * Optional. Overrides how this page appears in Google and in link previews. Empty fields use the page content.
@@ -1802,6 +1819,10 @@ export interface NewsPage {
    * Shown while there are no published posts.
    */
   emptyLabel: string;
+  /**
+   * Tag on the featured post (News → Featured post). Leave empty for the default.
+   */
+  featuredLabel?: string | null;
   detail: {
     backLabel: string;
     /**
@@ -2322,6 +2343,13 @@ export interface CoursesPageSelect<T extends boolean = true> {
         syllabusTitle?: T;
         syllabusCopy?: T;
         intakeLabel?: T;
+        promotionLabel?: T;
+        savingLabel?: T;
+        promotionEndsLabel?: T;
+        countdownDays?: T;
+        countdownHours?: T;
+        countdownMinutes?: T;
+        countdownSeconds?: T;
       };
   seo?:
     | T
@@ -2431,6 +2459,7 @@ export interface NewsPageSelect<T extends boolean = true> {
       };
   readMoreLabel?: T;
   emptyLabel?: T;
+  featuredLabel?: T;
   detail?:
     | T
     | {
