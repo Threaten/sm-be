@@ -194,6 +194,14 @@ export const Courses: CollectionConfig = {
                       'Optional. A section title, e.g. "Phần 1: Basic". This lesson and the ones after it belong to that section until the next lesson with a section title.',
                   },
                 },
+                {
+                  name: 'label',
+                  type: 'text',
+                  admin: {
+                    description:
+                      'Optional. Shown above the title instead of the number, e.g. "Buổi 1", "Buổi 2–3" or "Day 1". Empty shows 01, 02, 03…',
+                  },
+                },
                 { name: 'title', type: 'text', required: true },
                 {
                   name: 'description',

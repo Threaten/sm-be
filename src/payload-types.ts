@@ -246,6 +246,10 @@ export interface Course {
          * Optional. A section title, e.g. "Phần 1: Basic". This lesson and the ones after it belong to that section until the next lesson with a section title.
          */
         section?: string | null;
+        /**
+         * Optional. Shown above the title instead of the number, e.g. "Buổi 1", "Buổi 2–3" or "Day 1". Empty shows 01, 02, 03…
+         */
+        label?: string | null;
         title: string;
         /**
          * Optional. When set, the lesson opens to show it.
@@ -953,6 +957,7 @@ export interface CoursesSelect<T extends boolean = true> {
     | T
     | {
         section?: T;
+        label?: T;
         title?: T;
         description?: T;
         id?: T;
