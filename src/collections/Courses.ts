@@ -179,8 +179,21 @@ export const Courses: CollectionConfig = {
               name: 'syllabus',
               type: 'array',
               minRows: 1,
-              admin: { initCollapsed: true },
+              admin: {
+                initCollapsed: true,
+                description:
+                  'To split lessons into sections (e.g. "Phần 1: Basic" for Day 1 to Day 4, "Phần 2" from Day 5), fill "Starts section" on the first lesson of each section.',
+              },
               fields: [
+                {
+                  name: 'section',
+                  label: 'Starts section',
+                  type: 'text',
+                  admin: {
+                    description:
+                      'Optional. A section title, e.g. "Phần 1: Basic". This lesson and the ones after it belong to that section until the next lesson with a section title.',
+                  },
+                },
                 { name: 'title', type: 'text', required: true },
                 {
                   name: 'description',

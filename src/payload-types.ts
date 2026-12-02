@@ -237,8 +237,15 @@ export interface Course {
         id?: string | null;
       }[]
     | null;
+  /**
+   * To split lessons into sections (e.g. "Phần 1: Basic" for Day 1 to Day 4, "Phần 2" from Day 5), fill "Starts section" on the first lesson of each section.
+   */
   syllabus?:
     | {
+        /**
+         * Optional. A section title, e.g. "Phần 1: Basic". This lesson and the ones after it belong to that section until the next lesson with a section title.
+         */
+        section?: string | null;
         title: string;
         /**
          * Optional. When set, the lesson opens to show it.
@@ -945,6 +952,7 @@ export interface CoursesSelect<T extends boolean = true> {
   syllabus?:
     | T
     | {
+        section?: T;
         title?: T;
         description?: T;
         id?: T;
