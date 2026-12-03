@@ -40,10 +40,16 @@ export default buildConfig({
     components: {
       // Keeps a CMS sign-in alive for 7 days from the last visit.
       providers: ['@/components/admin/SlidingSession#SlidingSession'],
-      // SEO group in the sidebar (every logged-in admin user): the nightly SEO agent's to-dos and competitor research.
+      // SEO group in the sidebar (every logged-in admin user): the nightly SEO agent's to-dos and competitor research;
+      // Rankings (live Google Search Console positions) for super admins only.
       afterNavLinks: ['@/components/admin/seo/SeoNav#SeoNav'],
       views: {
         seoTodos: { Component: '@/components/admin/seo/SeoTodosView#SeoTodosView', path: '/seo', exact: true },
+        seoRankings: {
+          Component: '@/components/admin/seo/SeoRankingsView#SeoRankingsView',
+          path: '/seo/rankings',
+          exact: true,
+        },
         seoCompetitors: {
           Component: '@/components/admin/seo/SeoCompetitorsView#SeoCompetitorsView',
           path: '/seo/competitors',

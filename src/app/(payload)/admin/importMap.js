@@ -24,6 +24,7 @@ import { SkillMixLogo as SkillMixLogo_8a2045adf4adb75c8fa525d86d0759de } from '@
 import { SeoNav as SeoNav_b383dbddb6a0f5edccbeb78a3658ae51 } from '@/components/admin/seo/SeoNav'
 import { SlidingSession as SlidingSession_be07b133daf0385a081d499852b6ee16 } from '@/components/admin/SlidingSession'
 import { SeoTodosView as SeoTodosView_ff979cac49ed4a8c2626a10aa47b5368 } from '@/components/admin/seo/SeoTodosView'
+import { SeoRankingsView as SeoRankingsView_954df8e450b8bd3b039f2357e2c9b8ca } from '@/components/admin/seo/SeoRankingsView'
 import { SeoCompetitorsView as SeoCompetitorsView_adcafdcebd76ecacd33adcb264128d58 } from '@/components/admin/seo/SeoCompetitorsView'
 import { CollectionCards as CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1 } from '@payloadcms/next/rsc'
 
@@ -55,6 +56,7 @@ export const importMap = {
   "@/components/admin/seo/SeoNav#SeoNav": SeoNav_b383dbddb6a0f5edccbeb78a3658ae51,
   "@/components/admin/SlidingSession#SlidingSession": SlidingSession_be07b133daf0385a081d499852b6ee16,
   "@/components/admin/seo/SeoTodosView#SeoTodosView": SeoTodosView_ff979cac49ed4a8c2626a10aa47b5368,
+  "@/components/admin/seo/SeoRankingsView#SeoRankingsView": SeoRankingsView_954df8e450b8bd3b039f2357e2c9b8ca,
   "@/components/admin/seo/SeoCompetitorsView#SeoCompetitorsView": SeoCompetitorsView_adcafdcebd76ecacd33adcb264128d58,
   "@payloadcms/next/rsc#CollectionCards": CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1
 }
