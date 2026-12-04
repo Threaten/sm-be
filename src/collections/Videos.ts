@@ -2,6 +2,7 @@ import type { CollectionConfig } from 'payload'
 
 import { collectionAccess } from '@/access'
 import { auditCollection } from '@/hooks/audit'
+import { cleanUpReferencesAfterDelete } from '@/utilities/mediaReferences'
 import { missingFileNotFound } from '@/utilities/missingFile'
 
 /**
@@ -20,7 +21,11 @@ export const Videos: CollectionConfig = {
     description:
       'MP4 (H.264) plays in every browser; export as MP4 when you can. Keep files small (under ~100 MB): visitors download what they watch.',
   },
-  hooks: auditCollection('videos', 'title'),
+  // A deleted file is also taken out of every field that had it chosen
+  hooks: (() => {
+    const audit = auditCollection('videos', 'title')
+    return { ...audit, afterDelete: [...audit.afterDelete, cleanUpReferencesAfterDelete] }
+  })(),
   upload: {
     staticDir: 'media/videos',
     // A missing file answers 404, not Payload's 500.

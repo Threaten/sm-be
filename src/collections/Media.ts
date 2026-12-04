@@ -2,13 +2,18 @@ import type { CollectionConfig } from 'payload'
 
 import { collectionAccess } from '@/access'
 import { auditCollection } from '@/hooks/audit'
+import { cleanUpReferencesAfterDelete } from '@/utilities/mediaReferences'
 import { missingFileNotFound } from '@/utilities/missingFile'
 
 export const Media: CollectionConfig = {
   slug: 'media',
   access: collectionAccess('media'),
   admin: { group: 'Library', useAsTitle: 'alt' },
-  hooks: auditCollection('media', 'alt'),
+  // A deleted file is also taken out of every field that had it chosen
+  hooks: (() => {
+    const audit = auditCollection('media', 'alt')
+    return { ...audit, afterDelete: [...audit.afterDelete, cleanUpReferencesAfterDelete] }
+  })(),
   upload: {
     staticDir: 'media',
     // A missing file answers 404, not Payload's 500.
