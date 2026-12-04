@@ -4,6 +4,7 @@ import type { CollectionAfterChangeHook, CollectionConfig } from 'payload'
 import { can, collectionAccess } from '@/access'
 import { EmojiPasteFeature } from '@/components/admin/richText/EmojiPaste'
 import { accentField } from '@/fields/accent'
+import { pageLinkFeature } from '@/fields/pageLink'
 import { slugField } from '@/fields/slug'
 import { seoField } from '@/globals/shared'
 import { auditCollection } from '@/hooks/audit'
@@ -107,7 +108,8 @@ export const News: CollectionConfig = {
               editor: lexicalEditor({
                 features: ({ defaultFeatures }) => [
                   ...defaultFeatures.filter(
-                    (feature) => !UNSUPPORTED_FEATURES.has(feature.key) && feature.key !== 'upload',
+                    (feature) =>
+                      !UNSUPPORTED_FEATURES.has(feature.key) && feature.key !== 'upload' && feature.key !== 'link',
                   ),
                   // Images (Media) and videos (Videos); videos can carry a caption under the player.
                   UploadFeature({
@@ -124,6 +126,8 @@ export const News: CollectionConfig = {
                       },
                     },
                   }),
+                  // Links: a page of the site, a course, service, instructor or post, or a typed address
+                  pageLinkFeature({ enabledCollections: ['courses', 'services', 'staff', 'news'] }),
                   EmojiPasteFeature(),
                   // Always-visible toolbar above the editor (formatting, headings, lists, links, uploads),
                   // in addition to the toolbar that appears when text is selected.
