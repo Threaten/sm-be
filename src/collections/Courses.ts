@@ -1,6 +1,6 @@
 import type { CollectionConfig } from 'payload'
 
-import { collectionAccess } from '@/access'
+import { can, collectionAccess } from '@/access'
 import { accentField } from '@/fields/accent'
 import { slugField } from '@/fields/slug'
 import { seoField } from '@/globals/shared'
@@ -8,15 +8,25 @@ import { auditCollection } from '@/hooks/audit'
 
 export const Courses: CollectionConfig = {
   slug: 'courses',
-  access: collectionAccess('courses'),
+  access: {
+    ...collectionAccess('courses'),
+    // Signed-in users with Courses → Read see drafts too; guests see published courses only.
+    // Courses saved before drafts existed have no _status and count as published.
+    read: async ({ req }) => {
+      if (!(await can(req, 'courses', 'read'))) return false
+      return req.user ? true : { or: [{ _status: { equals: 'published' } }, { _status: { exists: false } }] }
+    },
+  },
   admin: {
-    defaultColumns: ['title', 'level', 'duration', 'price'],
-    description: 'Shown on the website in this order. Course numbers are added automatically.',
+    defaultColumns: ['title', 'level', 'duration', 'price', '_status'],
+    description:
+      'Shown on the website in this order. Course numbers are added automatically. Save as draft until the course details are confirmed.',
     group: 'Academy',
     useAsTitle: 'title',
   },
   hooks: auditCollection('courses', 'title'),
   orderable: true,
+  versions: { drafts: true, maxPerDoc: 20 },
   fields: [
     { name: 'title', type: 'text', required: true },
     slugField('title'),
