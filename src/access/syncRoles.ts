@@ -1,6 +1,6 @@
 import type { Payload } from 'payload'
 
-import { DEFAULT_ROLES, GUEST_ROLE, PERMISSIONS_VERSION, upgradeToV2, upgradeToV3, type PermissionSet } from './permissions'
+import { DEFAULT_ROLES, GUEST_ROLE, PERMISSIONS_VERSION, upgradeToV2, upgradeToV3, upgradeToV4, type PermissionSet } from './permissions'
 
 const context = { skipAudit: true }
 
@@ -78,6 +78,8 @@ export async function syncRoles(payload: Payload) {
     if (version < 2 && !role.isGuest) permissions = upgradeToV2(permissions)
     // v3: the Videos collection; it inherits the role's Media access.
     if (version < 3) permissions = upgradeToV3(permissions)
+    // v4: the Privacy policy page; it inherits the role's Contact page access.
+    if (version < 4) permissions = upgradeToV4(permissions)
     await payload.update({
       collection: 'roles',
       id: String(role._id),

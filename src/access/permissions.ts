@@ -76,6 +76,13 @@ export const collectionResources = {
     guest: ['create'],
     note: 'The website contact form needs Guest → Create.',
   },
+  'data-requests': {
+    key: 'dataRequests',
+    label: 'Data requests',
+    operations: OPERATIONS,
+    guest: ['create'],
+    note: 'Requests to see, correct or delete personal data. The form on the privacy policy page needs Guest → Create.',
+  },
   users: {
     key: 'users',
     label: 'Users',
@@ -95,6 +102,8 @@ export const globalResources = {
   'news-page': { key: 'newsPage', label: 'News page', operations: PAGE_OPS, guest: READ },
   'gallery-page': { key: 'galleryPage', label: 'Gallery page', operations: PAGE_OPS, guest: READ },
   'contact-page': { key: 'contactPage', label: 'Contact page', operations: PAGE_OPS, guest: READ },
+  'privacy-page': { key: 'privacyPage', label: 'Privacy policy', operations: PAGE_OPS, guest: READ },
+  'terms-page': { key: 'termsPage', label: 'Terms of use', operations: PAGE_OPS, guest: READ },
   'entry-popup': { key: 'entryPopup', label: 'Entry popup', operations: PAGE_OPS, guest: READ },
   'site-settings': {
     key: 'siteSettings',
@@ -116,7 +125,7 @@ const resourceSlugs = Object.keys(allResources) as ResourceSlug[]
 export type PermissionSet = Record<string, Partial<Record<Operation, boolean>> | undefined>
 
 /** Bump when the stored permission shape changes; syncRoles.ts upgrades older roles on startup. */
-export const PERMISSIONS_VERSION = 3
+export const PERMISSIONS_VERSION = 4
 
 const grant = (entries: [ResourceSlug, readonly Operation[]][]): PermissionSet => {
   const set: PermissionSet = {}
@@ -171,6 +180,7 @@ export const DEFAULT_ROLES: { legacy: string; name: string; description: string;
       ['media', OPERATIONS],
       ['videos', OPERATIONS],
       ['contact-submissions', OPERATIONS],
+      ['data-requests', OPERATIONS],
       ...PAGES_EXCEPT_SETTINGS,
     ]),
   },
@@ -185,6 +195,7 @@ export const DEFAULT_ROLES: { legacy: string; name: string; description: string;
       ['media', ['create', 'update']],
       ['videos', ['create', 'update']],
       ['contact-submissions', ['read', 'update']],
+      ['data-requests', ['read', 'update']],
       ['entry-popup', PAGE_OPS],
     ]),
   },
@@ -198,7 +209,7 @@ export const DEFAULT_ROLES: { legacy: string; name: string; description: string;
 export const upgradeToV2 = (permissions: PermissionSet | null | undefined): PermissionSet => {
   const next: PermissionSet = { ...permissions }
   for (const slug of resourceSlugs) {
-    if (slug === 'news' || slug === 'contact-submissions' || slug === 'users' || slug === 'audit-logs') continue
+    if (slug === 'news' || slug === 'contact-submissions' || slug === 'data-requests' || slug === 'users' || slug === 'audit-logs') continue
     const key = allResources[slug].key
     next[key] = { ...next[key], read: true }
   }
@@ -212,5 +223,18 @@ export const upgradeToV2 = (permissions: PermissionSet | null | undefined): Perm
 export const upgradeToV3 = (permissions: PermissionSet | null | undefined): PermissionSet => {
   const next: PermissionSet = { ...permissions }
   if (!next.videos) next.videos = { ...next.media }
+  return next
+}
+
+/**
+ * Upgrades a role saved before the legal pages existed: the Privacy policy and Terms of use
+ * pages get the same access as the Contact page, and Data requests the same as Contact
+ * submissions (Guest included: read the pages, send a request).
+ */
+export const upgradeToV4 = (permissions: PermissionSet | null | undefined): PermissionSet => {
+  const next: PermissionSet = { ...permissions }
+  if (!next.privacyPage) next.privacyPage = { ...next.contactPage }
+  if (!next.termsPage) next.termsPage = { ...next.contactPage }
+  if (!next.dataRequests) next.dataRequests = { ...next.contactSubmissions }
   return next
 }

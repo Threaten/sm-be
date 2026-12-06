@@ -73,6 +73,7 @@ export interface Config {
     news: News;
     testimonials: Testimonial;
     'contact-submissions': ContactSubmission;
+    'data-requests': DataRequest;
     media: Media;
     videos: Video;
     gallery: Gallery;
@@ -92,6 +93,7 @@ export interface Config {
     news: NewsSelect<false> | NewsSelect<true>;
     testimonials: TestimonialsSelect<false> | TestimonialsSelect<true>;
     'contact-submissions': ContactSubmissionsSelect<false> | ContactSubmissionsSelect<true>;
+    'data-requests': DataRequestsSelect<false> | DataRequestsSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     videos: VideosSelect<false> | VideosSelect<true>;
     gallery: GallerySelect<false> | GallerySelect<true>;
@@ -116,6 +118,8 @@ export interface Config {
     'news-page': NewsPage;
     'gallery-page': GalleryPage;
     'contact-page': ContactPage;
+    'privacy-page': PrivacyPage;
+    'terms-page': TermsPage;
     'site-settings': SiteSetting;
     'entry-popup': EntryPopup;
   };
@@ -128,6 +132,8 @@ export interface Config {
     'news-page': NewsPageSelect<false> | NewsPageSelect<true>;
     'gallery-page': GalleryPageSelect<false> | GalleryPageSelect<true>;
     'contact-page': ContactPageSelect<false> | ContactPageSelect<true>;
+    'privacy-page': PrivacyPageSelect<false> | PrivacyPageSelect<true>;
+    'terms-page': TermsPageSelect<false> | TermsPageSelect<true>;
     'site-settings': SiteSettingsSelect<false> | SiteSettingsSelect<true>;
     'entry-popup': EntryPopupSelect<false> | EntryPopupSelect<true>;
   };
@@ -562,6 +568,38 @@ export interface ContactSubmission {
   phone: string;
   courses: (string | Course)[];
   message: string;
+  /**
+   * Recorded when the form was sent from the website.
+   */
+  consent?: {
+    dataProcessing?: boolean | null;
+    recordedAt?: string | null;
+    /**
+     * The policy's "Last updated" date at that moment.
+     */
+    policyVersion?: string | null;
+  };
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Students asking to see, correct or delete their personal data, or to withdraw consent. Answer each one promptly and note what was done.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "data-requests".
+ */
+export interface DataRequest {
+  id: string;
+  name: string;
+  phone: string;
+  email?: string | null;
+  requestType: 'access' | 'correct' | 'delete' | 'withdraw' | 'other';
+  details?: string | null;
+  status: 'new' | 'in-progress' | 'done';
+  /**
+   * For the team: what you changed or deleted, and when you told the student.
+   */
+  handlingNote?: string | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -607,6 +645,7 @@ export interface User {
           | 'media'
           | 'videos'
           | 'contact-submissions'
+          | 'data-requests'
           | 'users'
           | 'audit-logs'
           | 'home-page'
@@ -617,6 +656,8 @@ export interface User {
           | 'news-page'
           | 'gallery-page'
           | 'contact-page'
+          | 'privacy-page'
+          | 'terms-page'
           | 'entry-popup'
           | 'site-settings';
         operation: 'create' | 'read' | 'update' | 'delete';
@@ -731,6 +772,15 @@ export interface Role {
       delete?: boolean | null;
     };
     /**
+     * Requests to see, correct or delete personal data. The form on the privacy policy page needs Guest → Create.
+     */
+    dataRequests?: {
+      create?: boolean | null;
+      read?: boolean | null;
+      update?: boolean | null;
+      delete?: boolean | null;
+    };
+    /**
      * Other people's accounts. Everyone can always edit their own. Only super admins can change roles and exceptions.
      */
     users?: {
@@ -772,6 +822,14 @@ export interface Role {
       update?: boolean | null;
     };
     contactPage?: {
+      read?: boolean | null;
+      update?: boolean | null;
+    };
+    privacyPage?: {
+      read?: boolean | null;
+      update?: boolean | null;
+    };
+    termsPage?: {
       read?: boolean | null;
       update?: boolean | null;
     };
@@ -860,6 +918,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'contact-submissions';
         value: string | ContactSubmission;
+      } | null)
+    | ({
+        relationTo: 'data-requests';
+        value: string | DataRequest;
       } | null)
     | ({
         relationTo: 'media';
@@ -1103,6 +1165,28 @@ export interface ContactSubmissionsSelect<T extends boolean = true> {
   phone?: T;
   courses?: T;
   message?: T;
+  consent?:
+    | T
+    | {
+        dataProcessing?: T;
+        recordedAt?: T;
+        policyVersion?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "data-requests_select".
+ */
+export interface DataRequestsSelect<T extends boolean = true> {
+  name?: T;
+  phone?: T;
+  email?: T;
+  requestType?: T;
+  details?: T;
+  status?: T;
+  handlingNote?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -1300,6 +1384,14 @@ export interface RolesSelect<T extends boolean = true> {
               update?: T;
               delete?: T;
             };
+        dataRequests?:
+          | T
+          | {
+              create?: T;
+              read?: T;
+              update?: T;
+              delete?: T;
+            };
         users?:
           | T
           | {
@@ -1357,6 +1449,18 @@ export interface RolesSelect<T extends boolean = true> {
               update?: T;
             };
         contactPage?:
+          | T
+          | {
+              read?: T;
+              update?: T;
+            };
+        privacyPage?:
+          | T
+          | {
+              read?: T;
+              update?: T;
+            };
+        termsPage?:
           | T
           | {
               read?: T;
@@ -1989,6 +2093,187 @@ export interface ContactPage {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "privacy-page".
+ */
+export interface PrivacyPage {
+  id: string;
+  intro: {
+    eyebrow: string;
+    title: string;
+    copy: string;
+    accent: 'red' | 'black';
+  };
+  content: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  };
+  updatedOn?: string | null;
+  links: {
+    /**
+     * Name of this page in the footer and in the consent line, e.g. "Chính sách bảo vệ dữ liệu cá nhân".
+     */
+    linkLabel: string;
+    /**
+     * Shown above the contact form's send button, followed by the link. Sending the form records the student's consent. E.g. "Khi gửi thông tin, bạn đồng ý với".
+     */
+    consent: string;
+    /**
+     * Shown before the last-updated date on the legal pages, e.g. "Cập nhật ngày".
+     */
+    updatedLabel: string;
+  };
+  requestForm?: {
+    title?: string | null;
+    intro?: string | null;
+    nameLabel?: string | null;
+    phoneLabel?: string | null;
+    emailLabel?: string | null;
+    /**
+     * Label of the request list.
+     */
+    typeLabel?: string | null;
+    detailsLabel?: string | null;
+    types?: {
+      access?: string | null;
+      correct?: string | null;
+      delete?: string | null;
+      withdraw?: string | null;
+      other?: string | null;
+    };
+    submitLabel?: string | null;
+    successText?: string | null;
+    errorText?: string | null;
+    /**
+     * Shown when name or phone is missing.
+     */
+    requiredText?: string | null;
+  };
+  company?: {
+    /**
+     * E.g. "Tên doanh nghiệp".
+     */
+    legalNameLabel?: string | null;
+    /**
+     * As on the business registration certificate.
+     */
+    legalName?: string | null;
+    /**
+     * E.g. "Mã số thuế".
+     */
+    taxCodeLabel?: string | null;
+    taxCode?: string | null;
+    /**
+     * E.g. "Người đại diện".
+     */
+    representativeLabel?: string | null;
+    representative?: string | null;
+    /**
+     * E.g. "Địa chỉ trụ sở".
+     */
+    addressLabel?: string | null;
+    address?: string | null;
+    /**
+     * E.g. "Điện thoại".
+     */
+    phoneLabel?: string | null;
+    phone?: string | null;
+    /**
+     * E.g. "Email".
+     */
+    emailLabel?: string | null;
+    email?: string | null;
+    /**
+     * Heading above these details on the legal pages, e.g. "Thông tin doanh nghiệp".
+     */
+    title?: string | null;
+  };
+  /**
+   * Optional. Overrides how this page appears in Google and in link previews. Empty fields use the page content.
+   */
+  seo?: {
+    /**
+     * Browser tab and search-result title. Around 50–60 characters.
+     */
+    title?: string | null;
+    /**
+     * Search-result snippet. Around 120–160 characters.
+     */
+    description?: string | null;
+    /**
+     * Shown when the link is shared. 1200 × 630 px works best.
+     */
+    image?: (string | null) | Media;
+    noIndex?: boolean | null;
+  };
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "terms-page".
+ */
+export interface TermsPage {
+  id: string;
+  intro: {
+    eyebrow: string;
+    title: string;
+    copy: string;
+    accent: 'red' | 'black';
+  };
+  content: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  };
+  updatedOn?: string | null;
+  /**
+   * Name of this page in the footer, e.g. "Điều khoản sử dụng".
+   */
+  linkLabel: string;
+  /**
+   * Optional. Overrides how this page appears in Google and in link previews. Empty fields use the page content.
+   */
+  seo?: {
+    /**
+     * Browser tab and search-result title. Around 50–60 characters.
+     */
+    title?: string | null;
+    /**
+     * Search-result snippet. Around 120–160 characters.
+     */
+    description?: string | null;
+    /**
+     * Shown when the link is shared. 1200 × 630 px works best.
+     */
+    image?: (string | null) | Media;
+    noIndex?: boolean | null;
+  };
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "site-settings".
  */
 export interface SiteSetting {
@@ -2582,6 +2867,109 @@ export interface ContactPageSelect<T extends boolean = true> {
         successTitle?: T;
         successCopy?: T;
       };
+  seo?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        image?: T;
+        noIndex?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "privacy-page_select".
+ */
+export interface PrivacyPageSelect<T extends boolean = true> {
+  intro?:
+    | T
+    | {
+        eyebrow?: T;
+        title?: T;
+        copy?: T;
+        accent?: T;
+      };
+  content?: T;
+  updatedOn?: T;
+  links?:
+    | T
+    | {
+        linkLabel?: T;
+        consent?: T;
+        updatedLabel?: T;
+      };
+  requestForm?:
+    | T
+    | {
+        title?: T;
+        intro?: T;
+        nameLabel?: T;
+        phoneLabel?: T;
+        emailLabel?: T;
+        typeLabel?: T;
+        detailsLabel?: T;
+        types?:
+          | T
+          | {
+              access?: T;
+              correct?: T;
+              delete?: T;
+              withdraw?: T;
+              other?: T;
+            };
+        submitLabel?: T;
+        successText?: T;
+        errorText?: T;
+        requiredText?: T;
+      };
+  company?:
+    | T
+    | {
+        legalNameLabel?: T;
+        legalName?: T;
+        taxCodeLabel?: T;
+        taxCode?: T;
+        representativeLabel?: T;
+        representative?: T;
+        addressLabel?: T;
+        address?: T;
+        phoneLabel?: T;
+        phone?: T;
+        emailLabel?: T;
+        email?: T;
+        title?: T;
+      };
+  seo?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        image?: T;
+        noIndex?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "terms-page_select".
+ */
+export interface TermsPageSelect<T extends boolean = true> {
+  intro?:
+    | T
+    | {
+        eyebrow?: T;
+        title?: T;
+        copy?: T;
+        accent?: T;
+      };
+  content?: T;
+  updatedOn?: T;
+  linkLabel?: T;
   seo?:
     | T
     | {

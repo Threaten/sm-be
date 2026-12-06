@@ -1,6 +1,7 @@
 import type { CollectionConfig } from 'payload'
 
 import { collectionAccess } from '@/access'
+import { consentField, recordConsent } from '@/fields/consent'
 import { auditCollection } from '@/hooks/audit'
 
 export const ContactSubmissions: CollectionConfig = {
@@ -14,7 +15,7 @@ export const ContactSubmissions: CollectionConfig = {
     useAsTitle: 'name',
   },
   defaultSort: '-createdAt',
-  hooks: auditCollection('contact-submissions', 'name'),
+  hooks: { ...auditCollection('contact-submissions', 'name'), beforeValidate: [recordConsent] },
   fields: [
     {
       type: 'row',
@@ -32,6 +33,7 @@ export const ContactSubmissions: CollectionConfig = {
       minRows: 1,
     },
     { name: 'message', type: 'textarea', required: true },
+    consentField,
   ],
   timestamps: true,
 }

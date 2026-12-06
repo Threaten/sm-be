@@ -10,7 +10,7 @@ import { seoField } from '@/globals/shared'
 import { auditCollection } from '@/hooks/audit'
 
 /** Editor tools the website knows how to render (see sm-fe/components/RichText.tsx). */
-const UNSUPPORTED_FEATURES = new Set([
+export const UNSUPPORTED_FEATURES = new Set([
   'align',
   'checklist',
   'indent',

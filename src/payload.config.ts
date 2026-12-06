@@ -7,6 +7,7 @@ import { fileURLToPath } from 'url'
 
 import { AuditLogs } from './collections/AuditLogs'
 import { ContactSubmissions } from './collections/ContactSubmissions'
+import { DataRequests } from './collections/DataRequests'
 import { Courses } from './collections/Courses'
 import { Roles } from './collections/Roles'
 import { Gallery } from './collections/Gallery'
@@ -24,6 +25,8 @@ import { EntryPopup } from './globals/EntryPopup'
 import { GalleryPage } from './globals/GalleryPage'
 import { HomePage } from './globals/HomePage'
 import { NewsPage } from './globals/NewsPage'
+import { PrivacyPage } from './globals/PrivacyPage'
+import { TermsPage } from './globals/TermsPage'
 import { ServicesPage } from './globals/ServicesPage'
 import { SiteSettings } from './globals/SiteSettings'
 import { TeamPage } from './globals/TeamPage'
@@ -93,6 +96,7 @@ export default buildConfig({
     News,
     Testimonials,
     ContactSubmissions,
+    DataRequests,
     Media,
     Videos,
     Gallery,
@@ -113,6 +117,8 @@ export default buildConfig({
     NewsPage,
     GalleryPage,
     ContactPage,
+    PrivacyPage,
+    TermsPage,
     SiteSettings,
     EntryPopup,
   ],
