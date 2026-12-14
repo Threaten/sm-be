@@ -1,20 +1,26 @@
-import { TextStateFeature } from '@payloadcms/richtext-lexical'
+import { createServerFeature } from '@payloadcms/richtext-lexical'
+
+import type { TextColorProps } from '@/components/admin/richText/TextColor.client'
 
 /**
- * Text colour in rich text (owner 2026-12-14). Only the key is stored with the text; the site
- * draws each key with its own colour (sm-fe lib/textColors.ts: keep the keys in step).
- * "Brand red" follows the brand colour set in the CMS.
+ * Text colour in rich text (owner 2026-12-14: any colour). The colour is stored as the text's
+ * style ("color: #1f4f8f"); sm-fe components/RichText.tsx draws it. "Brand red" is stored as
+ * var(--text-brand, …) so it follows the brand colour set in the CMS.
  */
+const TextColorFeature = createServerFeature<TextColorProps, TextColorProps, TextColorProps>({
+  key: 'textColor',
+  feature: ({ props }) => ({
+    ClientFeature: '@/components/admin/richText/TextColor.client#TextColorFeatureClient',
+    clientFeatureProps: props,
+  }),
+})
+
 export const textColorFeature = () =>
-  TextStateFeature({
-    state: {
-      color: {
-        brand: { label: 'Brand red', css: { color: '#661410' } },
-        ink: { label: 'Black', css: { color: '#1f1d1c' } },
-        grey: { label: 'Grey', css: { color: '#6b6662' } },
-        green: { label: 'Green', css: { color: '#2f6b3a' } },
-        blue: { label: 'Blue', css: { color: '#1f4f8f' } },
-        gold: { label: 'Gold', css: { color: '#9a6700' } },
-      },
-    },
+  TextColorFeature({
+    presets: [
+      { label: 'Brand red', value: 'var(--text-brand, #661410)' },
+      { label: 'Black', value: '#1f1d1c' },
+      { label: 'Grey', value: '#6b6662' },
+      { label: 'White', value: '#fbfaf8' },
+    ],
   })
