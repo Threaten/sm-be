@@ -4,6 +4,7 @@ import type { Field } from 'payload'
 import { UNSUPPORTED_FEATURES } from '@/collections/News'
 import { EmojiPasteFeature } from '@/components/admin/richText/EmojiPaste'
 import { pageLinkFeature } from '@/fields/pageLink'
+import { textColorFeature } from '@/fields/textColors'
 
 import { pageGlobal, pageIntroField, text } from './shared'
 
@@ -15,6 +16,7 @@ export const legalEditor = lexicalEditor({
     ),
     pageLinkFeature({ enabledCollections: ['courses', 'services', 'staff', 'news'] }),
     EmojiPasteFeature(),
+    textColorFeature(),
     FixedToolbarFeature(),
   ],
 })
